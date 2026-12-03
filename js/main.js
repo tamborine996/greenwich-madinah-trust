@@ -404,7 +404,8 @@ function initSmoothScroll() {
  * Form Validation
  */
 function initFormValidation() {
-    const forms = document.querySelectorAll('form');
+    // A form marked novalidate checks itself (the booking form), so it is left alone.
+    const forms = document.querySelectorAll('form:not([novalidate])');
 
     forms.forEach(form => {
         form.addEventListener('submit', function(e) {
