@@ -119,10 +119,11 @@ dialog.sheet {
 
 /* ---------- 3. The top of the page ---------- */
 
+/* A fine gold line closes it, as under the site's header. (The form's own arch band is not used on the website.) */
 .enrol .hero {
     background: var(--cream);
     color: var(--charcoal);
-    border-bottom: 0;
+    border-bottom: 1px solid rgba(196, 169, 98, 0.6);
 }
 
 .enrol .top-grid {
@@ -189,11 +190,6 @@ dialog.sheet {
 
 /* The three steps beside the title: on a laptop only, where the space is otherwise empty. */
 .enrol .hero-side {
-    display: none;
-}
-
-/* After the booking is sent the top is hidden; the arch band goes with it. */
-.enrol .hero[hidden] + .frieze {
     display: none;
 }
 

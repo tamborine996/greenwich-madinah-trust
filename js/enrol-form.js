@@ -45,7 +45,7 @@ const FORM = {
       labelSelf: 'How will you attend?',
       options: [{ value: 'In person', notFor: 'Female' }, { value: 'Recorded video' }],
       sistersNote: 'Sisters take the course by recorded video.',
-      live: { title: 'They’d prefer to watch live online', titleSelf: 'I’d prefer to watch live online', sub: 'Live streaming isn’t offered at the moment.' },
+      live: { title: 'They’d like to watch live online', titleSelf: 'I’d like to watch live online', sub: 'We’ll start live streaming if enough people ask for it. Tick this box to be counted.' },
       error: 'Choose how they will attend',
       errorSelf: 'Choose how you will attend',
     },
@@ -226,7 +226,7 @@ class Enrolment {
         ${segmentedField({ id: 'self', label: people.self.label, options: people.self.options })}
         <article class="person" id="card-self" hidden>
           <header class="person-head"><span class="monogram" id="mono-self"></span><div class="person-id"><h3 id="title-self"></h3><p class="person-sub" id="feesub-self"></p></div><span class="person-fee" id="fee-self"></span></header>
-          <div class="person-body"><div class="row sex-age">${segmentedField({ id: 'self-sex', label: people.sex.label, options: people.sex.options })}${ageField('self-age')}</div>${this.attendHtml('self')}</div>
+          <div class="person-body">${tick({ id: 'self-madrassah', title: people.madrassah.title, sub: fill(people.madrassah.sub, this.numbers), cls: 'panel' })}<div class="row sex-age">${segmentedField({ id: 'self-sex', label: people.sex.label, options: people.sex.options })}${ageField('self-age')}</div>${this.attendHtml('self')}</div>
         </article>
         <div class="people" id="people"></div>
         <div class="field" id="field-people">
@@ -296,7 +296,7 @@ class Enrolment {
         <p class="hint" id="note-${id}-mode" hidden>${esc(attend.sistersNote)}</p>
         ${errorSlot(`${id}-mode`)}
       </fieldset>
-      ${tick({ id: `${id}-live`, title: self ? attend.live.titleSelf : attend.live.title, sub: attend.live.sub })}`;
+      ${tick({ id: `${id}-live`, title: self ? attend.live.titleSelf : attend.live.title, sub: attend.live.sub, cls: 'panel' })}`;
   }
 
   // Closes any way of attending that is not open to this person, and picks the one that remains.
@@ -346,7 +346,7 @@ class Enrolment {
       fullName: get('fullName'), email: get('email'), mobile: get('mobile'), heard: get('heard'), self: get('self'),
       questions: get('questions'), commit: d.has('commit'), plan: d.has('plan'), news: d.has('news'), people: [],
     };
-    if (v.self === 'Yes') v.people.push({ id: 'self', label: people.selfLabel, name: v.fullName, sex: get('self-sex'), age: get('self-age'), mode: get('self-mode'), live: d.has('self-live'), half: false });
+    if (v.self === 'Yes') v.people.push({ id: 'self', label: people.selfLabel, name: v.fullName, sex: get('self-sex'), age: get('self-age'), mode: get('self-mode'), live: d.has('self-live'), half: d.has('self-madrassah') });
     this.others.forEach((id, i) => v.people.push({
       id, label: fill(people.personLabel, { n: i + (v.self === 'Yes' ? 2 : 1) }),
       name: get(`${id}-name`), sex: get(`${id}-sex`), age: get(`${id}-age`), mode: get(`${id}-mode`), live: d.has(`${id}-live`), half: d.has(`${id}-madrassah`),

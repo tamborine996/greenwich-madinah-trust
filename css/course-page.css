@@ -382,6 +382,32 @@
     color: rgba(255, 254, 249, 0.85);
 }
 
+/* The one line of "How it is taught" that asks for something (a tick for live streaming): lifted out of the rows
+   so it is not missed (Qasim, 3 Dec 2026). */
+.course-callout {
+    max-width: none;
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem 1.1rem;
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    font-size: 1.06rem;
+    line-height: 1.5;
+    color: var(--charcoal);
+}
+
+.course-callout strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+}
+
+@media (min-width: 600px) {
+    .course-callout {
+        font-size: 1.125rem;
+    }
+}
+
 /* ---------- Wider screens ---------- */
 
 @media (min-width: 600px) {
