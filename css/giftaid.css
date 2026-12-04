@@ -36,9 +36,8 @@
 .enrol .ga-secure { display: flex; gap: 8px; align-items: flex-start; font-size: .94rem; line-height: 1.4; color: var(--ink-2); }
 .enrol .ga-secure svg { width: 17px; height: 17px; flex: none; margin-top: 2px; fill: none; stroke: var(--emerald); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.enrol .ga-privacy { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
-.enrol .ga-privacy summary { cursor: pointer; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.enrol .ga-privacy p { margin-top: 10px; }
+.enrol .ga-privacy { font-size: .94rem; line-height: 1.4; color: var(--ink-2); }
+.enrol .ga-privacy a { color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* After the donor comes back from SumUp: checking, not yet paid, or done. */
 .enrol .ga-state { display: grid; gap: 14px; max-width: 640px; padding-block: 8px 24px; }
