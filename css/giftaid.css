@@ -6,11 +6,10 @@
 .ga-page { margin-top: var(--header-height); }
 
 .enrol .body-grid { padding-block: 32px 56px; }
-.enrol .ga-points, .enrol .ga-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.enrol .ga-points { margin-top: 18px; color: var(--slate); }
-.enrol .ga-notes { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
-.enrol .ga-points li, .enrol .ga-notes li { position: relative; padding-left: 20px; }
-.enrol .ga-points li::before, .enrol .ga-notes li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--gold); }
+.enrol .ga-points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 7px; color: var(--slate); }
+.enrol .ga-note { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
+.enrol .ga-points li { position: relative; padding-left: 20px; }
+.enrol .ga-points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--gold); }
 
 .enrol .ga-postcode .input { max-width: 11em; text-transform: uppercase; }
 

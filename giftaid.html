@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/footer-refresh.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/enrol-form.css?v=20261204-course10">
     <link rel="stylesheet" href="css/enrol-page.css?v=20261204-course10">
-    <link rel="stylesheet" href="css/giftaid.css?v=20261205-giftaid3">
+    <link rel="stylesheet" href="css/giftaid.css?v=20261205-giftaid4">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -79,7 +79,7 @@
 </div></div></section>
 
 <main class="wrap body-grid" id="giftaid">
-  <form id="giftaid-form" novalidate data-api="https://gmt-secure.pages.dev/g" data-wording-version="gmt-giftaid-2026-12-v1"
+  <form id="giftaid-form" novalidate data-api="https://gmt-secure.pages.dev/g" data-wording-version="gmt-giftaid-2026-12-v2"
         data-problem="We couldn’t reach the Gift Aid service. Please check your connection and try again."
         data-check="Please check the highlighted details.">
     <section class="step">
@@ -101,17 +101,15 @@
         <label class="tick commit ga-declaration"><input type="checkbox" id="declare" name="declare" aria-describedby="err-declare"><span class="box" aria-hidden="true"></span>
           <span>
             <span class="tick-title">I want to Gift Aid my donation of £1 and any donations I make in the future or have made in the past 4 years to Greenwich Madina Trust.</span>
-            <span class="tick-sub">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations it is my responsibility to pay any difference.</span>
+            <span class="tick-sub">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year it is my responsibility to pay any difference.</span>
             <span class="tick-sub">This includes gifts I have made by card or phone at the masjid. The card or phone I am paying with today is my own, and gifts made with it were my own money.</span>
           </span>
         </label>
         <p class="error-msg" id="err-declare" hidden></p>
       </div>
-      <ul class="ga-notes">
-        <li>This covers more than one tax year, so please think about the tax you paid in each year.</li>
-        <li>If you don’t pay UK Income Tax or Capital Gains Tax, please don’t use this page. You can still give at the masjid as usual.</li>
-        <li>Tell us if you want to cancel, if your name or home address changes, or if you no longer pay enough tax.</li>
-      </ul>
+      <!-- One line, as most charities show (survey of 23 forms, 4 Dec 2026). HMRC calls these notes optional
+           (Chapter 3, para 3.6.7). The per-year point is inside the declaration itself ("in that tax year"). -->
+      <p class="ga-note">Please tell us if you want to cancel, if your name or home address changes, or if you no longer pay enough tax.</p>
     </section>
 
     <section class="step last">
@@ -207,6 +205,6 @@
     </footer>
 
     <script src="js/main.js?v=20261204-course10"></script>
-    <script src="js/giftaid.js?v=20261205-giftaid3"></script>
+    <script src="js/giftaid.js?v=20261205-giftaid4"></script>
 </body>
 </html>
