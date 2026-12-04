@@ -45,7 +45,7 @@ const FORM = {
       labelSelf: 'How will you attend?',
       options: [{ value: 'In person', notFor: 'Female' }, { value: 'Recorded video' }],
       sistersNote: 'Sisters take the course by recorded video.',
-      live: { title: 'They’d like to watch live online', titleSelf: 'I’d like to watch live online', sub: 'We’ll start live streaming if enough people ask for it. Tick this box to be counted.' },
+      live: { title: 'They’d like to watch live online', titleSelf: 'I’d like to watch live online', sub: 'We’ll start live streaming (subject to demand). Tick this box to be counted.' },
       error: 'Choose how they will attend',
       errorSelf: 'Choose how you will attend',
     },
