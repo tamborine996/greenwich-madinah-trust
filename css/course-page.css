@@ -381,6 +381,7 @@
 
 .course-sum dd span {
     display: block;
+    text-wrap: balance; /* when it runs to two lines on a phone, they split evenly */
     margin-top: 0.1rem;
     font-size: 1.02rem;
     line-height: 1.35;
