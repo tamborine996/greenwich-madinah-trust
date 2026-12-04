@@ -5,10 +5,6 @@
 /* The page has no prayer banner, so it starts below the fixed site header. */
 .ga-page { margin-top: var(--header-height); }
 
-/* Shown while the page is a draft. */
-.ga-preview { padding: 10px 0; background: var(--draft-bg); border-bottom: 2px dashed var(--draft-border); color: var(--charcoal); font-size: .95rem; line-height: 1.4; }
-.ga-preview p { margin-bottom: 0; }
-
 .enrol .body-grid { padding-block: 32px 56px; }
 .enrol .ga-points, .enrol .ga-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .enrol .ga-points { margin-top: 18px; color: var(--slate); }
@@ -21,6 +17,8 @@
 /* The declaration is read closely, so it uses the text face, not the display face. */
 .enrol .tick.commit.ga-declaration .tick-title { font: 600 1.06rem/1.42 var(--font-text); letter-spacing: 0; color: var(--emerald-deep); }
 .enrol .ga-declaration .tick-sub { margin-top: 10px; font-size: .97rem; line-height: 1.46; color: var(--ink); }
+.enrol #field-declare { display: grid; gap: 8px; }
+.enrol #field-declare.has-error .tick.commit { border-color: var(--danger); }
 
 .enrol .ga-usual { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--gold-pale); border-top: 2px solid var(--gold); }
 .enrol .ga-usual svg { width: 38px; height: 38px; flex: none; fill: none; stroke: var(--gold-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -32,7 +30,19 @@
 
 .enrol .finish { display: grid; gap: 14px; }
 .enrol .btn:disabled { cursor: not-allowed; }
-.enrol .ga-preview-note { padding: 12px 14px; background: var(--draft-bg); border-left: 3px solid var(--draft-border); color: var(--charcoal); font-weight: 600; }
-.enrol .ga-preview-note:focus { outline: 0; box-shadow: 0 0 0 4px var(--gold-ring); }
+/* Shown when the service can't be reached or refuses the details. */
+.enrol .ga-alert { padding: 12px 14px; border: 1.5px solid var(--danger); background: var(--danger-pale); color: var(--danger); font-weight: 600; }
+.enrol .ga-alert:focus { outline: 0; box-shadow: 0 0 0 4px var(--gold-ring); }
 .enrol .ga-secure { display: flex; gap: 8px; align-items: flex-start; font-size: .94rem; line-height: 1.4; color: var(--ink-2); }
 .enrol .ga-secure svg { width: 17px; height: 17px; flex: none; margin-top: 2px; fill: none; stroke: var(--emerald); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.enrol .ga-privacy { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
+.enrol .ga-privacy summary { cursor: pointer; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.enrol .ga-privacy p { margin-top: 10px; }
+
+/* After the donor comes back from SumUp: checking, not yet paid, or done. */
+.enrol .ga-state { display: grid; gap: 14px; max-width: 640px; padding-block: 8px 24px; }
+.enrol .ga-state:focus, .enrol .done:focus { outline: 0; }
+.enrol .ga-actions { display: grid; gap: 10px; margin-top: 6px; }
+.enrol .ga-link { padding: 0; border: 0; background: none; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enrol .done { padding-block: 8px 40px; }

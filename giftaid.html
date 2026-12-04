@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- A draft for review: search engines are kept away until it is approved and switched on. -->
+    <!-- Not announced yet: search engines are kept away until the page is launched. -->
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Add Gift Aid to your giving at Ghousia Masjid.">
     <title>Gift Aid | Greenwich Madina Trust</title>
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/footer-refresh.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/enrol-form.css?v=20261204-course10">
     <link rel="stylesheet" href="css/enrol-page.css?v=20261204-course10">
-    <link rel="stylesheet" href="css/giftaid.css?v=20261204-giftaid1">
+    <link rel="stylesheet" href="css/giftaid.css?v=20261205-giftaid2">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -66,7 +66,6 @@
     <!-- Gift Aid page. Built by finance/sumup/giftaid-page/page/build-page.cjs (outside this repository).
          Do not edit here: change the source and build again. No analytics load on this page. -->
     <div class="ga-page">
-<div class="ga-preview"><p class="container"><strong>Draft, needs approval.</strong> This page is a preview and isn’t taking payments yet.</p></div>
 <div class="enrol" id="content" tabindex="-1">
 <section class="hero" id="hero"><div class="wrap top-grid top-grid--plain"><div>
   <p class="hero-kicker">Gift Aid</p>
@@ -80,29 +79,34 @@
 </div></div></section>
 
 <main class="wrap body-grid" id="giftaid">
-  <form id="giftaid-form" novalidate>
+  <form id="giftaid-form" novalidate data-api="https://gmt-secure.pages.dev/g" data-wording-version="gmt-giftaid-2026-12-v1"
+        data-problem="We couldn’t reach the Gift Aid service. Please check your connection and try again."
+        data-check="Please check the highlighted details.">
     <section class="step">
       <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2>Your details</h2></div>
       <p class="step-help">Your name and home address identify you to HMRC as a UK taxpayer.</p>
       <div class="row two">
-        <div class="field"><label class="label" for="firstName">First name</label><input class="input" type="text" id="firstName" name="firstName" autocomplete="given-name"></div>
-        <div class="field"><label class="label" for="lastName">Last name</label><input class="input" type="text" id="lastName" name="lastName" autocomplete="family-name"></div>
+        <div class="field" id="field-firstName"><label class="label" for="firstName">First name</label><input class="input" type="text" id="firstName" name="firstName" autocomplete="given-name" maxlength="40" aria-describedby="err-firstName" data-required="Please enter your first name."><p class="error-msg" id="err-firstName" hidden></p></div>
+        <div class="field" id="field-lastName"><label class="label" for="lastName">Last name</label><input class="input" type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="40" aria-describedby="err-lastName" data-required="Please enter your last name."><p class="error-msg" id="err-lastName" hidden></p></div>
       </div>
-      <div class="field"><label class="label" for="address">First line of your home address</label><input class="input" type="text" id="address" name="address" autocomplete="address-line1"></div>
-      <div class="field ga-postcode"><label class="label" for="postcode">Postcode</label><input class="input" type="text" id="postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters"></div>
-      <div class="field"><label class="label" for="email">Email address <span class="opt">(optional)</span></label><p class="hint" id="email-hint">We’ll send your confirmation here.</p><input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint"></div>
+      <div class="field" id="field-address"><label class="label" for="address">First line of your home address</label><input class="input" type="text" id="address" name="address" autocomplete="address-line1" maxlength="120" aria-describedby="err-address" data-required="Please enter the first line of your home address."><p class="error-msg" id="err-address" hidden></p></div>
+      <div class="field ga-postcode" id="field-postcode"><label class="label" for="postcode">Postcode</label><input class="input" type="text" id="postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="10" aria-describedby="err-postcode" data-required="Please enter your postcode."><p class="error-msg" id="err-postcode" hidden></p></div>
+      <div class="field" id="field-email"><label class="label" for="email">Email address <span class="opt">(optional)</span></label><p class="hint" id="email-hint">In case we need to contact you about your Gift Aid.</p><input class="input" type="email" id="email" name="email" autocomplete="email" maxlength="120" aria-describedby="email-hint err-email"><p class="error-msg" id="err-email" hidden></p></div>
     </section>
 
     <section class="step">
       <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2>Your declaration</h2></div>
       <p class="step-help">Please read this, then tick the box.</p>
-      <label class="tick commit ga-declaration"><input type="checkbox" id="declare" name="declare"><span class="box" aria-hidden="true"></span>
-        <span>
-          <span class="tick-title">I want to Gift Aid my donation of £1 and any donations I make in the future or have made in the past 4 years to Greenwich Madina Trust.</span>
-          <span class="tick-sub">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations it is my responsibility to pay any difference.</span>
-          <span class="tick-sub">This includes gifts I have made by card or phone at the masjid. The card or phone I am paying with today is my own, and gifts made with it were my own money.</span>
-        </span>
-      </label>
+      <div id="field-declare">
+        <label class="tick commit ga-declaration"><input type="checkbox" id="declare" name="declare" aria-describedby="err-declare"><span class="box" aria-hidden="true"></span>
+          <span>
+            <span class="tick-title">I want to Gift Aid my donation of £1 and any donations I make in the future or have made in the past 4 years to Greenwich Madina Trust.</span>
+            <span class="tick-sub">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations it is my responsibility to pay any difference.</span>
+            <span class="tick-sub">This includes gifts I have made by card or phone at the masjid. The card or phone I am paying with today is my own, and gifts made with it were my own money.</span>
+          </span>
+        </label>
+        <p class="error-msg" id="err-declare" hidden></p>
+      </div>
       <ul class="ga-notes">
         <li>This covers more than one tax year, so please think about the tax you paid in each year.</li>
         <li>If you don’t pay UK Income Tax or Capital Gains Tax, please don’t use this page. You can still give at the masjid as usual.</li>
@@ -118,13 +122,51 @@
       </div>
       <div class="ga-amount"><span>Today’s gift</span><span class="v">£1</span></div>
       <div class="finish">
-        <button class="btn block" type="submit" id="give" data-waiting="Tick the declaration to continue" data-ready="Give £1 securely" disabled>Tick the declaration to continue</button>
-        <p class="ga-preview-note" id="preview-note" role="status" tabindex="-1" hidden>This is a preview. Payments aren’t switched on yet, and nothing you typed has been sent or saved.</p>
+        <p class="ga-alert" id="form-alert" role="alert" tabindex="-1" hidden></p>
+        <button class="btn block" type="submit" id="give" data-waiting="Tick the declaration to continue" data-ready="Give £1 securely" data-busy="Opening the payment page…" disabled>Tick the declaration to continue</button>
         <p class="ga-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>You’ll pay on SumUp’s secure page with Apple Pay, Google Pay or your card.</span></p>
-        <p class="small-print">Your details are used only for Gift Aid. <a href="privacy.html">Privacy policy</a></p>
+        <details class="ga-privacy">
+          <summary>How we use your details</summary>
+          <p>Greenwich Madina Trust keeps your name, home address and declaration, with the last four digits and a reference for the card you paid with. We never see your full card number.</p>
+          <p>We use them only to claim Gift Aid from HMRC, and to show HMRC our records if it asks. SumUp takes the £1 payment and receives your name with it. We don’t share your details with anyone else.</p>
+          <p>We keep them for as long as your declaration is in use and HMRC requires. To see or correct your details, or to cancel your declaration, email <a href="mailto:info@greenwichmadinatrust.org.uk">info@greenwichmadinatrust.org.uk</a>. See also our <a href="privacy.html">privacy policy</a>.</p>
+        </details>
       </div>
     </section>
   </form>
+
+  <section class="ga-state" id="ga-checking" aria-live="polite" hidden>
+    <h2>Checking your payment…</h2>
+    <p>This takes a few seconds.</p>
+  </section>
+
+  <section class="ga-state" id="ga-unpaid" tabindex="-1" hidden>
+    <h2>We haven’t received your £1 yet</h2>
+    <p>Your details are saved, but your declaration only counts once the £1 is paid.</p>
+    <p class="ga-alert" id="unpaid-alert" role="alert" hidden></p>
+    <div class="ga-actions">
+      <button class="btn block" type="button" id="pay-now" data-ready="Pay £1 now" data-busy="Opening the payment page…">Pay £1 now</button>
+      <button class="btn block quiet" type="button" id="check-again">I’ve paid: check again</button>
+    </div>
+    <p class="small-print"><button class="ga-link" type="button" id="start-again">Start again with different details</button></p>
+  </section>
+
+  <section class="done" id="ga-done" tabindex="-1" hidden>
+    <div class="done-card">
+      <div class="done-head">
+        <span class="seal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+        <h1>Thank you</h1>
+        <p class="done-lead">Your £1 has been received and your Gift Aid declaration is recorded.</p>
+        <p class="done-ref">Your reference<strong id="done-reference"></strong></p>
+      </div>
+      <div class="next">
+        <h2>What happens next</h2>
+        <p>We’ll match the gifts you’ve made with this card or phone, and claim Gift Aid on them from HMRC. You don’t need to do anything else.</p>
+        <p>If you also give with a different card, you can sign that one up too.</p>
+      </div>
+      <div class="done-actions"><button class="btn quiet" type="button" id="another-card">Sign up another card</button></div>
+    </div>
+  </section>
 </main>
 </div>
     </div>
@@ -169,6 +211,6 @@
     </footer>
 
     <script src="js/main.js?v=20261204-course10"></script>
-    <script src="js/giftaid.js?v=20261204-giftaid1"></script>
+    <script src="js/giftaid.js?v=20261205-giftaid2"></script>
 </body>
 </html>
