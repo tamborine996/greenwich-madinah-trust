@@ -1,7 +1,48 @@
 {
   "about": "Coming up: anything that is only true for a while (events, notices, requests for help, urgent messages). Each item shows from show_from until the day before hide_from (London time), in the homepage strip at the foot of the prayer banner, one at a time, and (if it has text or a poster) as a full post on coming-up.html. Optional per item: label = the strip tag, \"Coming up\" (default), \"Notice\", \"Help needed\" or \"Important\" (Important items show first and alone, in deep red); line = the strip's short second line, word for word (otherwise worked out from starts / ends / time: \"This Sunday · 6–8pm\", \"Starts this Monday\", \"On now\", \"Open until …\"); link = where tapping goes (absent: the full post; a URL such as tel:…, contact.html or https://… with link_label; null: nowhere). Keep the title to about 30 characters and the line to about 45 so both fit two lines on a phone. After an event, post the report to News (data/facebook-news-preview.json). Read by js/coming-up.js.",
-  "updated": "2026-11-03",
+  "updated": "2026-12-06",
   "items": [
+    {
+      "id": "monthly-gyarwee-2026-12",
+      "label": "Coming up",
+      "kind": "Event",
+      "title": "Monthly Gyarwee Shareef",
+      "line": "Sunday 13 December · 5pm",
+      "when": "Sunday 13 December 2026, 5pm",
+      "starts": "2026-12-13",
+      "time": "5pm",
+      "place": "GMT Ghousia Masjid, 56 Camrose Street, SE2 0JA",
+      "text": [
+        "The greatest after the Prophets عليهم السلام",
+        "Join us for a blessed evening dedicated to the legacy, virtues and excellence of Sayyiduna Abu Bakr Al-Siddiq رضي الله عنه.",
+        "Hosted by Mawlana Muhammad Irfan Naqshbandi, with guest of honour Mawlana Janaid Raja and local Na’at reciters.",
+        "Esaal-e-Thawaab for the late husband and parents of Mrs Barlas (Lewisham)."
+      ],
+      "details": [
+        {
+          "label": "Who can attend",
+          "value": "Brothers welcome, insha’Allah."
+        },
+        {
+          "label": "Live on TikTok",
+          "value": "@aswjfollower"
+        },
+        {
+          "label": "Poster credit",
+          "value": "H Designs (@hdesigns786 on Instagram)"
+        }
+      ],
+      "poster": {
+        "url": "images/coming-up/monthly-gyarwee-2026-12.jpg",
+        "alt": "Monthly Gyarwee Shareef: The Greatest After the Prophets. Sunday 13 December 2026, 5pm, GMT Ghousia Masjid, 56 Camrose Street, SE2 0JA. Hosted by Mawlana Muhammad Irfan Naqshbandi; guest of honour Mawlana Janaid Raja. The legacy, virtues and excellence of Sayyiduna Abu Bakr Al-Siddiq رضي الله عنه."
+      },
+      "button": {
+        "label": "Watch on TikTok",
+        "url": "https://www.tiktok.com/@aswjfollower"
+      },
+      "show_from": "2026-12-06",
+      "hide_from": "2026-12-14"
+    },
     {
       "id": "monthly-gyarwee-2026-11",
       "label": "Coming up",
