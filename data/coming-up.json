@@ -13,32 +13,12 @@
       "time": "5pm",
       "place": "GMT Ghousia Masjid, 56 Camrose Street, SE2 0JA",
       "text": [
-        "The greatest after the Prophets عليهم السلام",
-        "Join us for a blessed evening dedicated to the legacy, virtues and excellence of Sayyiduna Abu Bakr Al-Siddiq رضي الله عنه.",
-        "Hosted by Mawlana Muhammad Irfan Naqshbandi, with guest of honour Mawlana Janaid Raja and local Na’at reciters.",
-        "Esaal-e-Thawaab for the late husband and parents of Mrs Barlas (Lewisham)."
+        "Brothers welcome, insha’Allah."
       ],
-      "details": [
-        {
-          "label": "Who can attend",
-          "value": "Brothers welcome, insha’Allah."
-        },
-        {
-          "label": "Live on TikTok",
-          "value": "@aswjfollower"
-        },
-        {
-          "label": "Poster credit",
-          "value": "H Designs (@hdesigns786 on Instagram)"
-        }
-      ],
+      "details": [],
       "poster": {
         "url": "images/coming-up/monthly-gyarwee-2026-12.jpg",
         "alt": "Monthly Gyarwee Shareef: The Greatest After the Prophets. Sunday 13 December 2026, 5pm, GMT Ghousia Masjid, 56 Camrose Street, SE2 0JA. Hosted by Mawlana Muhammad Irfan Naqshbandi; guest of honour Mawlana Janaid Raja. The legacy, virtues and excellence of Sayyiduna Abu Bakr Al-Siddiq رضي الله عنه."
-      },
-      "button": {
-        "label": "Watch on TikTok",
-        "url": "https://www.tiktok.com/@aswjfollower"
       },
       "show_from": "2026-12-06",
       "hide_from": "2026-12-14"
