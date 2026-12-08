@@ -2,7 +2,7 @@
    The welcome is always the first slide, as before. After it come the campaigns and events in data/coming-up.json
    that carry a "slide" (js/coming-up.js hands them over, and keeps them out of the gold strip), in their "order".
    Swiper 11.2.10 does the sliding. With nothing current, without Swiper or without JavaScript, the welcome shows alone.
-   It moves on every 10 seconds and pauses on hover, on keyboard focus and with the pause button. It never moves by
+   Every slide stays 6 seconds, the same for each (8 Dec 2026), and it pauses on hover, on keyboard focus and with the pause button. It never moves by
    itself for anyone who has asked their device for less motion.
 
    A slide's fields, all optional:
@@ -12,7 +12,7 @@
               and "note", the line under the button; give it "button": false so the words carry no second button).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
      order    lower comes first (default 50).
-     delay    how long the slide stays, in milliseconds (default 10 seconds). The welcome's own time is set in index.html.
+     delay    how long the slide stays, in milliseconds (default 6 seconds, as the welcome). Keep slides equal: uneven times show.
      eyebrow  the small line above the title (default: the item's label, "Coming up").
      title    (default: the item's title).
      meta     the line under the title (default: the item's line, or its when). "" for none.
@@ -27,7 +27,7 @@
     const wrapper = section.querySelector('.swiper-wrapper');
     const controls = section.querySelector('.hero-campaigns-controls');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DELAY = 10000;
+    const DELAY = 6000;
 
     const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const PAUSE_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -35,8 +35,6 @@
 
     function picture(item, kind) {
         if (kind === 'giftaidtick') {
-            const s = item.slide || {};
-            const cta = s.cta || { label: 'Sign up for Gift Aid', url: 'giftaid.html' };
             return `
                         <figure class="hero-photo hero-visual hero-visual--tick">
                             <div class="hero-photo-frame">
@@ -46,8 +44,6 @@
                                     <p class="visually-hidden">With Gift Aid, every £5 donation becomes £6.25: the extra £1.25 comes from tax you’ve already paid.</p>
                                     <div class="gtk-bar" aria-hidden="true"><span class="gtk-gift">£5</span><span class="gtk-aid">£1.25</span></div>
                                     <div class="gtk-labels" aria-hidden="true"><span>your donation</span><span>from tax you’ve already paid</span></div>
-                                    <a class="gtk-button" href="${escape(cta.url)}">${escape(cta.label)}</a>
-                                    ${s.note ? `<p class="gtk-note">${escape(s.note)}</p>` : ''}
                                 </div>
                             </div>
                         </figure>`;
@@ -98,9 +94,13 @@
         const title = s.title ?? item.title;
         const meta = s.meta ?? (item.line || item.when || '');
         const text = s.text ?? [item.place ? `${item.place}.` : '', (item.text || [])[0] || ''].filter(Boolean).join(' ');
-        const button = s.button === false ? null : s.button
+        // The Gift Aid tick slide's sign-up button and note sit with its words, as the welcome's buttons do, so every
+        // picture can be the same size (8 Dec 2026).
+        const cta = kind === 'giftaidtick' ? (s.cta || { label: 'Sign up for Gift Aid', url: 'giftaid.html' }) : null;
+        const note = kind === 'giftaidtick' && s.note ? s.note : '';
+        const button = cta || (s.button === false ? null : s.button
             || (item.postUrl ? { label: 'See details', url: item.postUrl } : null)
-            || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null);
+            || (item.link ? { label: item.link_label || 'Find out more', url: item.link } : null));
         return `
                 <div class="swiper-slide hero-slide hero-slide--${kind}" data-id="${escape(item.id)}"${Number.isFinite(s.delay) ? ` data-swiper-autoplay="${s.delay}"` : ''}>
                     <div class="container">
@@ -111,6 +111,7 @@
                                 ${meta ? `<p class="welcome-mosque-name">${escape(meta)}</p>` : ''}
                                 ${text ? `<p class="welcome-subtitle">${escape(text)}</p>` : ''}
                                 ${button ? `<div class="welcome-buttons"><a href="${escape(button.url)}" class="btn btn-primary">${escape(button.label)}</a></div>` : ''}
+                                ${note ? `<p class="welcome-note">${escape(note)}</p>` : ''}
                             </div>${picture(item, kind)}
                         </div>
                     </div>

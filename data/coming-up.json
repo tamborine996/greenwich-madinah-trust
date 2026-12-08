@@ -33,7 +33,6 @@
       "slide": {
         "kind": "giftaidtick",
         "order": 1,
-        "delay": 10000,
         "eyebrow": "Gift Aid",
         "title": "UK taxpayer? Boost your donations by 25%",
         "meta": "",

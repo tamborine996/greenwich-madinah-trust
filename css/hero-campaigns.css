@@ -676,3 +676,175 @@
         transform: translateX(-50%);
     }
 }
+
+/* ---------- Calmer slides (8 December 2026) ----------
+   Qasim: the uneven timing, the gap above the slides and the heavy green and gold were all too obvious. The standard
+   way: every slide the same length (js/hero-campaigns.js), the controls on the picture, and one strong band at the
+   top of the page (the prayer banner) with calm slides under it. */
+
+/* The Gift Aid tick slide on a light ivory panel (Qasim chose ivory over sage, 8 Dec 2026): deep green words, gold
+   only on the tick and the £1.25. Gold words on the light panel use a darker gold ink, for contrast. */
+.hero-visual--tick .hero-photo-frame {
+    background:
+        radial-gradient(circle at 82% 16%, rgba(196, 169, 98, 0.14), transparent 58%),
+        #F1EADB;
+}
+
+.hero-visual--tick .gtk-kicker {
+    color: #6F5B26;
+}
+
+.hero-visual--tick .gtk-kicker::before {
+    background: var(--gold);
+}
+
+.hero-visual--tick .gtk-tick {
+    color: var(--emerald-deep);
+}
+
+.hero-visual--tick .gtk-gift {
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1px rgba(8, 61, 51, 0.1);
+}
+
+.hero-visual--tick .gtk-labels {
+    color: rgba(8, 61, 51, 0.78);
+}
+
+.hero-visual--tick .gtk-labels span:last-child {
+    color: #6F5B26;
+}
+
+/* The empty box before it ticks: a deep green outline on the light panel. */
+.hero-campaigns.is-slider .hero-visual--tick .gtk-box {
+    border-color: var(--emerald-deep);
+}
+
+/* The note under the sign-up button, in the slide's words. */
+.hero-campaigns .hero-welcome .welcome-note {
+    max-width: 34rem;
+    margin: 14px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    opacity: 0.8;
+}
+
+@media (max-width: 1023.98px) {
+    /* Every picture the welcome photograph's height on phones, so the controls can sit on it. */
+    .hero-slide--giftaidtick .hero-photo {
+        height: clamp(210px, 56vw, 380px);
+    }
+
+    .hero-slide--giftaidtick .hero-photo-frame {
+        height: 100%; /* the panel fills its picture, so only the thin gold edge shows, as under the photo */
+        box-sizing: border-box;
+        align-content: center; /* tablets: the graphic in the middle of the taller panel */
+        padding: 18px var(--space-lg) calc(var(--hero-slant-m) + 12px);
+    }
+
+    /* No band above the slides: the controls sit on the picture (see below), in its bottom-right corner above the
+       diagonal, where they cover no sign or words. */
+    .hero-campaigns.is-slider {
+        padding-top: 0;
+    }
+
+    .hero-campaigns-controls {
+        top: calc(clamp(210px, 56vw, 380px) - 56px);
+        right: 12px;
+        left: auto;
+        width: auto;
+        transform: none;
+    }
+}
+
+/* Phones: a smaller graphic, at the top of its panel, clear of the controls in the corner. */
+@media (max-width: 599.98px) {
+    .hero-slide--giftaidtick .hero-photo-frame {
+        align-content: start;
+    }
+
+    .hero-visual--tick .gtk {
+        gap: 8px;
+    }
+
+    .hero-visual--tick .gtk-kicker {
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+    }
+
+    .hero-visual--tick .gtk-tick {
+        margin: 0;
+        font-size: 1.3rem;
+    }
+
+    .hero-visual--tick .gtk-box {
+        width: 24px;
+        height: 24px;
+    }
+
+    .hero-visual--tick .gtk-box svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hero-visual--tick .gtk-bar {
+        height: clamp(44px, 12.5vw, 64px);
+    }
+
+    .hero-visual--tick .gtk-gift {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+    }
+
+    .hero-visual--tick .gtk-labels {
+        font-size: 0.78rem;
+    }
+}
+
+/* The controls, the same on every screen: a small dark pill on the picture. Laptops: the picture's bottom-right
+   corner, so the words keep the whole left column. */
+.hero-campaigns-controls {
+    gap: 0;
+    margin-left: 0;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: rgba(8, 61, 51, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.hero-campaigns-controls button {
+    width: 28px;
+    height: 28px;
+    color: rgba(255, 254, 249, 0.88);
+}
+
+.hero-campaigns-controls button:hover {
+    background: rgba(255, 254, 249, 0.14);
+    color: var(--ivory);
+}
+
+.hero-campaigns-pause {
+    margin-left: 0;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    background: rgba(255, 254, 249, 0.45);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 28px;
+    background: rgba(255, 254, 249, 0.3);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active::after {
+    background: var(--ivory);
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns-controls {
+        top: auto;
+        bottom: 18px;
+        right: 18px;
+        left: auto;
+    }
+}
