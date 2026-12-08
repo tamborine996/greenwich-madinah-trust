@@ -44,3 +44,52 @@
 .enrol .ga-actions { display: grid; gap: 10px; margin-top: 6px; }
 .enrol .ga-link { padding: 0; border: 0; background: none; color: var(--house); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .enrol .done { padding-block: 8px 40px; }
+
+/* ---------- The top of the page: "UK taxpayer? Boost your donations by 25%." beside the tick graphic (staging, 8 Dec 2026) ----------
+   Phones: the heading and line, the graphic with its button, then the three points. From 960px: the words on the left,
+   the graphic on the right. */
+.enrol .ga-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "tick" "body"; gap: 1.5rem; }
+.enrol .ga-top-head { grid-area: head; }
+.enrol .gtk-figure { grid-area: tick; }
+.enrol .ga-top-body { grid-area: body; }
+.enrol .ga-top h1 { font-size: clamp(2.3rem, 8.8vw, 3.5rem); line-height: 1.04; }
+.enrol .ga-top h1 span { display: block; text-wrap: balance; }
+.enrol .ga-top h1 .ga-top-q { margin-bottom: 0.25em; font-size: 0.5em; line-height: 1.2; color: var(--emerald); }
+.enrol .ga-top .hero-line { margin-top: 0.9rem; }
+.enrol .ga-top .ga-points { margin-top: 0; }
+.enrol .ga-top .ga-points li:first-child { font-weight: 600; color: var(--emerald-deep); }
+.enrol #giftaid { scroll-margin-top: calc(var(--header-height) + 16px); }
+@media (min-width: 960px) {
+  .enrol .ga-top { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-areas: "head tick" "body tick"; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1.2rem; align-items: center; }
+  .enrol .ga-top-head { align-self: end; }
+  .enrol .ga-top-body { align-self: start; }
+}
+
+/* The Gift Aid tick graphic: tick Gift Aid, and the gold £1.25 joins the £5; the button to sign up is part of it. */
+.gtk { display: grid; gap: 12px; padding: clamp(20px, 6%, 30px); background: radial-gradient(circle at 85% 12%, rgba(196, 169, 98, 0.24), transparent 55%), var(--emerald-deep); color: var(--ivory); box-shadow: 0 22px 40px -26px rgba(8, 61, 51, 0.6); }
+.gtk-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; line-height: 1.2; text-transform: uppercase; color: var(--gold); }
+.gtk-kicker::before { content: ""; width: 28px; height: 2px; flex: none; background: var(--gold); }
+.gtk-tick { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font: 400 1.5rem/1.1 var(--font-display); color: var(--ivory); }
+.gtk-box { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--gold); background: var(--gold); }
+.gtk-box svg { width: 22px; height: 22px; fill: none; stroke: var(--emerald-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 0; }
+.gtk-bar { display: grid; grid-template-columns: 4fr 1fr; gap: 8px; height: clamp(60px, 16vw, 84px); }
+.gtk-gift, .gtk-aid { display: grid; place-items: center; font-family: var(--font-display); color: var(--emerald-deep); }
+.gtk-gift { background: var(--ivory); font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+.gtk-aid { background: var(--gold); font-size: clamp(0.9rem, 3.4vw, 1.15rem); }
+.gtk-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-body); font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: rgba(255, 254, 249, 0.82); }
+.gtk-labels span:last-child { text-align: right; color: var(--gold); }
+.gtk-button { display: flex; align-items: center; justify-content: center; margin-top: 6px; padding: 0.95rem 1.4rem; background: var(--gold); color: var(--emerald-deep); font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: background 0.2s ease; }
+.gtk-button:hover { background: var(--gold-bright); color: var(--emerald-deep); text-decoration: none; }
+.gtk-button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.gtk-note { margin: 0; font-family: var(--font-body); font-size: 0.88rem; line-height: 1.4; color: rgba(255, 254, 249, 0.85); }
+
+/* Once, as the page opens: the box ticks, then the gold £1.25 joins the £5. */
+.gtk-box { animation: gtk-box 0.3s ease 0.4s both; }
+.gtk-box svg { animation: gtk-tick 0.4s ease 0.6s both; }
+.gtk-aid { animation: gtk-aid 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both; }
+@keyframes gtk-box { from { background: transparent; border-color: var(--ivory); } }
+@keyframes gtk-tick { from { stroke-dashoffset: 24; } }
+@keyframes gtk-aid { from { opacity: 0; transform: translateX(40px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gtk-box, .gtk-box svg, .gtk-aid { animation: none; }
+}

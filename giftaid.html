@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/footer-refresh.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/enrol-form.css?v=20261204-course10">
     <link rel="stylesheet" href="css/enrol-page.css?v=20261204-course10">
-    <link rel="stylesheet" href="css/giftaid.css?v=20261205-giftaid5">
+    <link rel="stylesheet" href="css/giftaid.css?v=20261208-giftaid6">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -67,16 +67,34 @@
          Do not edit here: change the source and build again. No analytics load on this page. -->
     <div class="ga-page">
 <div class="enrol" id="content" tabindex="-1">
-<section class="hero" id="hero"><div class="wrap top-grid top-grid--plain"><div>
-  <p class="hero-kicker">Gift Aid</p>
-  <h1><span>Make your giving</span><span>go 25% further</span></h1>
-  <p class="hero-line">Give £1 once, with the card or phone you usually use at the masjid. We can then claim 25p for every £1 you give, at no cost to you.</p>
-  <ul class="ga-points">
-    <li>Takes about a minute.</li>
-    <li>Covers this tax year, the 4 tax years before it, and your future gifts.</li>
-    <li>For UK taxpayers only.</li>
-  </ul>
-</div></div></section>
+<section class="hero" id="hero"><div class="wrap top-grid ga-top">
+  <div class="ga-top-head">
+    <p class="hero-kicker">Gift Aid</p>
+    <h1><span class="ga-top-q">UK taxpayer?</span><span>Boost your donations by 25%.</span></h1>
+    <p class="hero-line">The extra comes from tax you’ve already paid, so there’s no extra cost to you.</p>
+  </div>
+  <!-- The tick graphic carries the call to action. As the page opens, the box ticks and then the gold £1.25 joins the
+       £5, once; with reduced motion it is all simply there. The button goes to the form below. -->
+  <div class="gtk-figure">
+    <div class="gtk">
+      <p class="gtk-kicker">One tick can unlock thousands</p>
+      <p class="gtk-tick"><span class="gtk-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Gift Aid</span></p>
+      <p class="visually-hidden">With Gift Aid, every £5 donation becomes £6.25: the extra £1.25 comes from tax you’ve already paid.</p>
+      <div class="gtk-bar" aria-hidden="true"><span class="gtk-gift">£5</span><span class="gtk-aid">£1.25</span></div>
+      <div class="gtk-labels" aria-hidden="true"><span>your donation</span><span>from tax you’ve already paid</span></div>
+      <a class="gtk-button" href="#giftaid">Sign up for Gift Aid</a>
+      <p class="gtk-note">Start with a £1 gift from the card you give with. It lets us capture all your donations on that card automatically.</p>
+    </div>
+  </div>
+  <div class="ga-top-body">
+    <ul class="ga-points">
+      <li>No extra admin: the masjid makes the claim, not you.</li>
+      <li>All we need is your name, home address and one tick, plus a £1 gift.</li>
+      <li>One tick covers your past donations (up to four years) and the future.</li>
+      <li>Direct debit, card, phone or cash with your name: if we can link it to you, it counts.</li>
+    </ul>
+  </div>
+</div></section>
 
 <main class="wrap body-grid" id="giftaid">
   <form id="giftaid-form" novalidate data-api="https://gmt-secure.pages.dev/g" data-wording-version="gmt-giftaid-2026-12-v3"
@@ -205,6 +223,6 @@
     </footer>
 
     <script src="js/main.js?v=20261204-course10"></script>
-    <script src="js/giftaid.js?v=20261205-giftaid5"></script>
+    <script src="js/giftaid.js?v=20261208-giftaid6"></script>
 </body>
 </html>

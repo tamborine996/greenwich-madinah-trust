@@ -1,0 +1,678 @@
+/* Homepage lead area as a slider (staging review, 6 December 2026).
+   The welcome is the first slide and keeps its look. Current campaigns and events follow in the same frame: words on
+   the left, a picture on the right behind the diagonal (below 1024px: the picture, then the words).
+   js/hero-campaigns.js builds the extra slides from data/coming-up.json and Swiper 11.2.10 slides them. With nothing
+   current, the welcome shows alone, exactly as before. Loaded after hero-two-column.css. */
+
+/* ---------- The frame: the layout moves from the section to each slide ---------- */
+
+.hero-two-column.hero-campaigns {
+    display: block;
+    min-height: 0;
+    padding: 0;
+}
+
+/* Enough of Swiper's own layout to keep only the first slide in view if its stylesheet fails to load. */
+.hero-campaigns-swiper {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-campaigns .swiper-wrapper {
+    display: flex;
+}
+
+.hero-campaigns .swiper-slide {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto; /* every slide as tall as the tallest, so the page below never jumps */
+}
+
+.hero-campaigns .hero-slide {
+    position: relative; /* the picture positions against its own slide */
+    padding: 0 0 36px;
+}
+
+.hero-campaigns .hero-slide p.welcome-eyebrow {
+    margin: 0 0 12px;
+}
+
+/* A campaign title often runs to two lines; give them a little more room than the welcome's. */
+.hero-campaigns .hero-slide h2.welcome-title {
+    line-height: 1.12;
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns .hero-slide {
+        display: flex;
+        align-items: center;
+        min-height: clamp(380px, 54vh, 500px);
+        padding: 40px 0;
+    }
+
+    .hero-campaigns .hero-slide > .container {
+        width: 100%;
+    }
+
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 80px; /* room for the controls */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 78px;
+    }
+}
+
+/* ---------- Controls: previous, dots, next, pause ---------- */
+
+.hero-campaigns-controls {
+    position: absolute;
+    z-index: 5;
+    bottom: 24px;
+    left: calc(max(0px, (100% - var(--container-max)) / 2) + var(--space-lg));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-campaigns-controls[hidden],
+.hero-campaigns-controls button[hidden] {
+    display: none;
+}
+
+@media (max-width: 1023.98px) {
+    .hero-campaigns-controls {
+        bottom: 22px;
+        left: 50%;
+        width: min(480px, 100% - 2 * var(--space-lg));
+        transform: translateX(-50%);
+    }
+}
+
+.hero-campaigns-controls button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(8, 61, 51, 0.3);
+    border-radius: 50%;
+    background: var(--ivory);
+    color: var(--emerald-deep);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-campaigns-controls button:hover {
+    background: var(--emerald-deep);
+    border-color: var(--emerald-deep);
+    color: var(--ivory);
+}
+
+.hero-campaigns-controls button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.hero-campaigns-pause {
+    margin-left: 6px;
+}
+
+.hero-campaigns-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto !important; /* Swiper's pagination rules assume a bar laid across the slider */
+    padding: 0 4px;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    margin: 0 !important;
+    border-radius: 5px;
+    background: rgba(8, 61, 51, 0.25);
+    opacity: 1;
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 28px;
+    background: var(--emerald-deep);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Poster slides: the poster shown whole, on a blurred, darkened copy of itself ---------- */
+
+.hero-visual--poster .hero-photo-frame {
+    background: var(--emerald-deep);
+}
+
+.hero-photo .hero-visual-backdrop {
+    position: absolute;
+    inset: 0;
+    object-position: center;
+    transform: scale(1.15);
+    filter: blur(18px) brightness(0.45) saturate(1.1);
+}
+
+.hero-photo .hero-visual-poster {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center;
+    padding: 20px;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1024px) {
+    .hero-photo .hero-visual-poster {
+        padding: 28px 28px 28px calc(var(--hero-slant) + 28px); /* clear of the diagonal */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-slide--poster .hero-photo {
+        height: clamp(230px, 62vw, 400px); /* a little taller than the welcome's photograph, so the poster shows better */
+    }
+
+    .hero-photo .hero-visual-poster {
+        padding: 14px 14px calc(var(--hero-slant-m) + 14px);
+    }
+}
+
+/* ---------- The Gift Aid slide: the £5 and £1.25 picture from the masjid's TV ---------- */
+
+.hero-visual--giftaid .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(196, 169, 98, 0.22), transparent 55%),
+        var(--emerald-deep);
+}
+
+.ga-visual {
+    display: grid;
+    gap: 10px;
+    width: min(440px, 82%);
+    color: var(--ivory);
+}
+
+@media (min-width: 1024px) {
+    .ga-visual {
+        margin-left: calc(var(--hero-slant) * 0.6);
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .hero-visual--giftaid .hero-photo-frame {
+        padding-bottom: var(--hero-slant-m);
+    }
+}
+
+.ga-visual-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.ga-visual-kicker::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* Drawn to scale: the £1.25 is a quarter of the £5. */
+.ga-visual-bar,
+.ga-visual-labels {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 8px;
+}
+
+.ga-visual-bar {
+    height: clamp(64px, 8vw, 100px);
+}
+
+.ga-visual-gift,
+.ga-visual-aid {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    color: var(--emerald-deep);
+}
+
+.ga-visual-gift {
+    background: var(--ivory);
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+}
+
+.ga-visual-aid {
+    background: var(--gold);
+    font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+}
+
+.ga-visual-labels {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 254, 249, 0.8);
+}
+
+.ga-visual-labels span:last-child {
+    justify-self: end;
+    white-space: nowrap;
+    color: var(--gold);
+}
+
+.ga-visual-total {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.ga-visual-total b {
+    font-weight: 400;
+    color: var(--gold);
+}
+
+/* The gold part arrives as the slide comes in, as it does on the TV. */
+.hero-campaigns.is-slider .ga-visual-aid {
+    opacity: 0;
+    transform: translateX(48px);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, opacity 0.5s ease 0.4s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .ga-visual-aid {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-campaigns.is-slider .ga-visual-aid {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .hero-campaigns-controls button,
+    .hero-campaigns-dots .swiper-pagination-bullet {
+        transition: none;
+    }
+}
+
+/* ---------- The Gift Aid envelope slide (8 December 2026) ----------
+   The same envelope as the top of the Gift Aid page: from HMRC, holding tax you've already paid, to Ghousia Masjid,
+   on the deep green of the Gift Aid slide. The masjid's name writes itself in each time the slide comes round. */
+
+.hero-visual--envelope .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(196, 169, 98, 0.22), transparent 55%),
+        var(--emerald-deep);
+}
+
+@media (max-width: 1023.98px) {
+    .hero-slide--envelope .hero-photo {
+        height: clamp(250px, 66vw, 420px); /* room for the whole envelope above the slant */
+    }
+
+    .hero-visual--envelope .hero-photo-frame {
+        padding-bottom: var(--hero-slant-m);
+    }
+}
+
+.hc-env {
+    --env-gold: #8A6510;
+    position: relative;
+    width: min(440px, 80%);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--ivory);
+    box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.6);
+    container-type: inline-size;
+}
+
+@media (min-width: 1024px) {
+    .hc-env {
+        margin-left: calc(var(--hero-slant) * 0.6); /* clear of the diagonal */
+    }
+}
+
+.hc-env-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 58%;
+}
+
+.hc-env-flap path {
+    fill: none;
+    stroke: rgba(196, 169, 98, 0.5);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+}
+
+.hc-env-label {
+    font-family: var(--font-body);
+    font-size: max(0.62rem, 2.6cqi);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--slate);
+}
+
+/* The sender's corner sits over the flap line. */
+.hc-env-from {
+    position: absolute;
+    top: 7%;
+    left: 6%;
+    display: grid;
+    justify-items: start;
+    gap: 0.15em;
+    padding: 0.2em 0.6em 0.3em 0;
+    background: var(--ivory);
+}
+
+.hc-env-sender {
+    font: 400 max(1.05rem, 5.6cqi)/1.05 var(--font-display);
+    color: var(--emerald-deep);
+}
+
+.hc-env-contents {
+    font-family: var(--font-body);
+    font-size: max(0.7rem, 3.1cqi);
+    line-height: 1.3;
+    color: var(--slate);
+}
+
+.hc-env-stamp {
+    position: absolute;
+    top: 7%;
+    right: 6%;
+    width: 19%;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.15em;
+    background: var(--emerald-deep);
+    color: var(--gold);
+    outline: 3px dotted var(--ivory);
+    outline-offset: -6px;
+}
+
+.hc-env-stamp-value {
+    font: 400 max(1.1rem, 6.4cqi)/1 var(--font-display);
+}
+
+.hc-env-stamp-note {
+    font-family: var(--font-body);
+    font-size: max(0.6rem, 2.6cqi);
+    letter-spacing: 0.08em;
+    color: rgba(255, 254, 249, 0.85);
+}
+
+.hc-env-address {
+    position: absolute;
+    left: 30%;
+    right: 6%;
+    bottom: 13%;
+    display: grid;
+    justify-items: start;
+    gap: 0.2em;
+}
+
+.hc-env-new {
+    font: italic 400 max(1.5rem, 8.4cqi)/1.05 var(--font-display);
+    color: var(--env-gold);
+}
+
+/* Written in as the slide arrives; reset only once it has slid away. */
+.hero-campaigns.is-slider .hc-env-new {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0s linear 0.8s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hc-env-new {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-campaigns.is-slider .hc-env-new,
+    .hero-campaigns.is-slider .swiper-slide-active .hc-env-new {
+        clip-path: none;
+        transition: none;
+    }
+}
+
+/* The £5 picture's labels on one line (8 December 2026): "your gift" on the left, "from tax you've already paid" on the right. */
+.ga-visual-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.ga-visual-labels span:last-child {
+    white-space: normal;
+    text-align: right;
+}
+
+/* ---------- The Gift Aid tick slide (8 December 2026) ----------
+   The graphic from the top of the Gift Aid page, with its sign-up button, on the deep green. Each time the slide comes
+   round, the box ticks and then the gold £1.25 joins the £5; it resets only once the slide has gone. */
+
+.hero-visual--tick .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(196, 169, 98, 0.22), transparent 55%),
+        var(--emerald-deep);
+}
+
+.hero-visual--tick .gtk {
+    width: min(420px, 86%);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+    .hero-visual--tick .gtk {
+        margin-left: calc(var(--hero-slant) * 0.6); /* clear of the diagonal */
+    }
+}
+
+@media (max-width: 1023.98px) {
+    /* The graphic sets the picture's height on phones, so its button is never cut off. */
+    .hero-slide--giftaidtick .hero-photo {
+        height: auto;
+    }
+
+    .hero-slide--giftaidtick .hero-photo-frame {
+        position: relative;
+        padding: 28px var(--space-lg) calc(var(--hero-slant-m) + 24px);
+    }
+
+    .hero-visual--tick .gtk {
+        width: min(440px, 100%);
+        margin: 0 auto;
+    }
+}
+
+/* The Gift Aid tick graphic: tick Gift Aid, and the gold £1.25 joins the £5; the button to sign up is part of it. */
+.gtk { display: grid; gap: 12px; padding: clamp(20px, 6%, 30px); background: radial-gradient(circle at 85% 12%, rgba(196, 169, 98, 0.24), transparent 55%), var(--emerald-deep); color: var(--ivory); box-shadow: 0 22px 40px -26px rgba(8, 61, 51, 0.6); }
+.gtk-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; line-height: 1.2; text-transform: uppercase; color: var(--gold); }
+.gtk-kicker::before { content: ""; width: 28px; height: 2px; flex: none; background: var(--gold); }
+.gtk-tick { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font: 400 1.5rem/1.1 var(--font-display); color: var(--ivory); }
+.gtk-box { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--gold); background: var(--gold); }
+.gtk-box svg { width: 22px; height: 22px; fill: none; stroke: var(--emerald-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 0; }
+.gtk-bar { display: grid; grid-template-columns: 4fr 1fr; gap: 8px; height: clamp(60px, 16vw, 84px); }
+.gtk-gift, .gtk-aid { display: grid; place-items: center; font-family: var(--font-display); color: var(--emerald-deep); }
+.gtk-gift { background: var(--ivory); font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+.gtk-aid { background: var(--gold); font-size: clamp(0.9rem, 3.4vw, 1.15rem); }
+.gtk-labels { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-body); font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: rgba(255, 254, 249, 0.82); }
+.gtk-labels span:last-child { text-align: right; color: var(--gold); }
+.gtk-button { display: flex; align-items: center; justify-content: center; margin-top: 6px; padding: 0.95rem 1.4rem; background: var(--gold); color: var(--emerald-deep); font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: background 0.2s ease; }
+.gtk-button:hover { background: var(--gold-bright); color: var(--emerald-deep); text-decoration: none; }
+.gtk-button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.gtk-note { margin: 0; font-family: var(--font-body); font-size: 0.88rem; line-height: 1.4; color: rgba(255, 254, 249, 0.85); }
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-box {
+    background: transparent;
+    border-color: var(--ivory);
+    transition: background 0s 0.8s, border-color 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-box svg {
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .hero-visual--tick .gtk-aid {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0s 0.8s, transform 0s 0.8s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box {
+    background: var(--gold);
+    border-color: var(--gold);
+    transition: background 0.3s ease 0.5s, border-color 0.3s ease 0.5s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box svg {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.4s ease 0.7s;
+}
+
+.hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-aid {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease 1.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-box,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box {
+        background: var(--gold);
+        border-color: var(--gold);
+        transition: none;
+    }
+
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-box svg,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-box svg {
+        stroke-dashoffset: 0;
+        transition: none;
+    }
+
+    .hero-campaigns.is-slider .hero-visual--tick .gtk-aid,
+    .hero-campaigns.is-slider .swiper-slide-active .hero-visual--tick .gtk-aid {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---------- Controls at the top (8 December 2026) ----------
+   Small dots; the current slide is a longer line that fills while it shows. Quiet arrows either side, then pause.
+   Top left: over the cream on laptops; on a small dark pill over the picture on phones. */
+
+.hero-campaigns.is-slider .hero-slide {
+    padding-bottom: 36px; /* no room needed below any more */
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns.is-slider .hero-slide {
+        padding-bottom: 40px;
+    }
+}
+
+.hero-campaigns-controls {
+    top: 14px;
+    bottom: auto;
+    gap: 2px;
+    margin-left: -8px; /* the first arrow's chevron lines up with the words */
+}
+
+.hero-campaigns-controls button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: rgba(8, 61, 51, 0.5);
+}
+
+.hero-campaigns-controls button:hover {
+    background: rgba(8, 61, 51, 0.08);
+    color: var(--emerald-deep);
+}
+
+.hero-campaigns-pause {
+    margin-left: 4px;
+}
+
+.hero-campaigns-dots {
+    gap: 6px;
+    padding: 0 2px;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet {
+    position: relative;
+    overflow: hidden;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(8, 61, 51, 0.22);
+    transition: width 0.4s ease;
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 40px;
+    background: rgba(8, 61, 51, 0.18);
+}
+
+.hero-campaigns-dots .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--hc-progress, 1) * 100%);
+    border-radius: inherit;
+    background: var(--emerald-deep);
+}
+
+/* Phones: a slim cream band above the pictures holds the controls, so they never cover a photograph or poster. */
+@media (max-width: 1023.98px) {
+    .hero-campaigns.is-slider {
+        padding-top: 44px;
+    }
+
+    .hero-campaigns-controls {
+        top: 7px;
+        left: 50%;
+        width: auto;
+        margin-left: 0;
+        transform: translateX(-50%);
+    }
+}

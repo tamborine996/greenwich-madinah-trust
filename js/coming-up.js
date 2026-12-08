@@ -250,7 +250,11 @@
         .then(list => {
             // Important first, otherwise in the file's order.
             const ordered = [...list.filter(isImportant), ...list.filter(item => !isImportant(item))];
-            renderStrip(ordered);
+            // Items with a "slide" belong to the homepage's lead slider (js/hero-campaigns.js), not the strip.
+            const slides = ordered.filter(item => item.slide).map(item => ({ ...item, postUrl: hasPost(item) ? postUrl(item) : '' }));
+            window.comingUpSlides = slides;
+            document.dispatchEvent(new CustomEvent('comingup:slides', { detail: slides }));
+            renderStrip(ordered.filter(item => !item.slide));
             renderPage(ordered);
         });
 })();

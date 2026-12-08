@@ -14,7 +14,7 @@
     <meta name="description" content="Greenwich Madina Trust - Serving the local Muslim community with prayers, events, education, and services.">
     <title>Greenwich Madina Trust | Home</title>
     <!-- Coming up: ask for the list first thing, so the strip is ready as the prayer banner appears (js/coming-up.js) -->
-    <link rel="preload" href="js/coming-up.js?v=20261025-notice" as="script">
+    <link rel="preload" href="js/coming-up.js?v=20261208-slides" as="script">
     <script>window.comingUpRequest = fetch('data/coming-up.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);</script>
     <link rel="stylesheet" href="css/styles.css?v=20260908-gyaarwee-live1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
     <link rel="stylesheet" href="css/gyaarwee-campaign.css?v=20260908-ribbon-v3">
     <link rel="stylesheet" href="css/hero-two-column.css?v=20261016-comingup">
+    <!-- Lead slider (8 December 2026): Swiper for the sliding, js/hero-campaigns.js for the slides. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/hero-campaigns.css?v=20261208-live1">
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+    <script defer src="js/hero-campaigns.js?v=20261208-live1"></script>
     <link rel="stylesheet" href="css/coming-up.css?v=20261025-notice">
     <link rel="stylesheet" href="css/home-sections.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/home-news.css?v=20261016-comingup">
@@ -31,7 +36,7 @@
     <link rel="stylesheet" href="css/home-media.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/home-visit.css?v=20261016-comingup">
     <link rel="stylesheet" href="css/footer-refresh.css?v=20261016-comingup">
-    <link rel="stylesheet" href="css/home-donate.css?v=20261016-comingup">
+    <link rel="stylesheet" href="css/home-donate.css?v=20261208-giftaid-drive">
     <!-- Cookie choice: optional cookies (analytics) only after the visitor allows them -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.css">
     <link rel="stylesheet" href="css/consent.css">
@@ -164,36 +169,49 @@
         </div>
         <!-- Coming up: the strip at the foot of the prayer banner, as soon as the list arrives. Kept inside this
              section: the hero must directly follow the prayer banner (styles.css drops its top margin then). -->
-        <script async src="js/coming-up.js?v=20261025-notice"></script>
+        <script async src="js/coming-up.js?v=20261208-slides"></script>
     </section>
 
-    <!-- Hero Section: the welcome on ivory beside the exterior photograph, on a diagonal.
-         Desktop: the photograph is positioned against the section and bleeds to the right edge.
-         Below 1024px: photograph, then welcome. Coming up is in the prayer banner; the weekly classes follow. -->
-    <section class="hero-combined hero-two-column" id="content" tabindex="-1">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-welcome">
-                    <h1 class="welcome-title"><span class="welcome-eyebrow">Welcome to</span> <span class="welcome-name">Greenwich Madina Trust</span></h1>
-                    <p class="welcome-mosque-name">Ghousia Masjid</p>
-                    <p class="welcome-subtitle">Serving the local Muslim community with prayers, education, and services since 2009.</p>
-                    <div class="welcome-buttons">
-                        <a href="what-we-offer.html" class="btn btn-primary">What We Offer</a>
-                        <a href="contact.html" class="btn btn-outline">Get in touch</a>
+    <!-- Hero: a slider (8 December 2026). The welcome, beside the exterior photograph on a diagonal, is always the
+         first slide and stays 2 seconds; campaigns from data/coming-up.json (items with a "slide") follow, built by
+         js/hero-campaigns.js. Below 1024px each slide shows its picture, then its words. With nothing current, or
+         without JavaScript, the welcome shows alone, as before. The weekly classes follow. -->
+    <section class="hero-combined hero-two-column hero-campaigns" id="content" tabindex="-1">
+        <div class="swiper hero-campaigns-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide hero-slide hero-slide--welcome" data-swiper-autoplay="2000">
+                    <div class="container">
+                        <div class="hero-grid">
+                            <div class="hero-welcome">
+                                <h1 class="welcome-title"><span class="welcome-eyebrow">Welcome to</span> <span class="welcome-name">Greenwich Madina Trust</span></h1>
+                                <p class="welcome-mosque-name">Ghousia Masjid</p>
+                                <p class="welcome-subtitle">Serving the local Muslim community with prayers, education, and services since 2009.</p>
+                                <div class="welcome-buttons">
+                                    <a href="what-we-offer.html" class="btn btn-primary">What We Offer</a>
+                                    <a href="contact.html" class="btn btn-outline">Get in touch</a>
+                                </div>
+                            </div>
+                            <!-- Hero photograph: clear-day frontage, AI-edited from the Trust's Facebook cover, with the sign
+                                 composited from a January 2024 photograph. Approved for the live site by Mohammed, 16 Oct 2026. -->
+                            <figure class="hero-photo">
+                                <div class="hero-photo-frame">
+                                    <img src="images/hero/ghousia-masjid-clear-cleaned-1280.webp"
+                                         srcset="images/hero/ghousia-masjid-clear-cleaned-800.webp 800w, images/hero/ghousia-masjid-clear-cleaned-1280.webp 1280w, images/hero/ghousia-masjid-clear-cleaned-1399.webp 1399w"
+                                         sizes="(min-width: 1024px) 62vw, 100vw"
+                                         width="1399" height="1124"
+                                         alt="Ghousia Masjid on Camrose Street on a clear day: the timber porch beneath the Greenwich Madina Trust sign">
+                                </div>
+                            </figure>
+                        </div>
                     </div>
                 </div>
-                <!-- Hero photograph: clear-day frontage, AI-edited from the Trust's Facebook cover, with the sign
-                     composited from a January 2024 photograph. Approved for the live site by Mohammed, 16 Oct 2026. -->
-                <figure class="hero-photo">
-                    <div class="hero-photo-frame">
-                        <img src="images/hero/ghousia-masjid-clear-cleaned-1280.webp"
-                             srcset="images/hero/ghousia-masjid-clear-cleaned-800.webp 800w, images/hero/ghousia-masjid-clear-cleaned-1280.webp 1280w, images/hero/ghousia-masjid-clear-cleaned-1399.webp 1399w"
-                             sizes="(min-width: 1024px) 62vw, 100vw"
-                             width="1399" height="1124"
-                             alt="Ghousia Masjid on Camrose Street on a clear day: the timber porch beneath the Greenwich Madina Trust sign">
-                    </div>
-                </figure>
             </div>
+        </div>
+        <div class="hero-campaigns-controls" hidden>
+            <button type="button" class="hero-campaigns-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="hero-campaigns-dots"></div>
+            <button type="button" class="hero-campaigns-next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button type="button" class="hero-campaigns-pause" aria-label="Pause the slides"></button>
         </div>
     </section>
 
@@ -238,7 +256,7 @@
                 <p class="donate-feature-note">Secure donation via Hibabox.</p>
             </div>
         </div>
-        <aside class="donate-giftaid" aria-labelledby="gift-aid-title">
+        <aside class="donate-giftaid donate-giftaid--action" aria-labelledby="gift-aid-title">
             <div class="container donate-giftaid-inner">
                 <svg class="donate-giftaid-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
                     <rect x="6" y="17" width="36" height="9"/>
@@ -250,8 +268,9 @@
                 <div class="donate-giftaid-copy">
                     <h3 class="donate-giftaid-title" id="gift-aid-title">Boost your donation by 25%</h3>
                     <span class="donate-giftaid-rule" aria-hidden="true"></span>
-                    <p class="donate-giftaid-text">If you are a UK taxpayer, select Gift Aid when donating so the masjid can receive more at no extra cost to you.</p>
+                    <p class="donate-giftaid-text">UK taxpayer? Gift Aid sends tax you’ve already paid to the masjid, at no extra cost to you.</p>
                 </div>
+                <a class="donate-giftaid-button" href="giftaid.html">Sign up for Gift Aid</a>
             </div>
         </aside>
     </section>

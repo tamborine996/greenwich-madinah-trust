@@ -1,6 +1,6 @@
 {
-  "about": "Coming up: anything that is only true for a while (events, notices, requests for help, urgent messages). Each item shows from show_from until the day before hide_from (London time), in the homepage strip at the foot of the prayer banner, one at a time, and (if it has text or a poster) as a full post on coming-up.html. Optional per item: label = the strip tag, \"Coming up\" (default), \"Notice\", \"Help needed\" or \"Important\" (Important items show first and alone, in deep red); line = the strip's short second line, word for word (otherwise worked out from starts / ends / time: \"This Sunday · 6–8pm\", \"Starts this Monday\", \"On now\", \"Open until …\"); link = where tapping goes (absent: the full post; a URL such as tel:…, contact.html or https://… with link_label; null: nowhere). Keep the title to about 30 characters and the line to about 45 so both fit two lines on a phone. After an event, post the report to News (data/facebook-news-preview.json). Read by js/coming-up.js.",
-  "updated": "2026-12-06",
+  "about": "Coming up: anything that is only true for a while (events, notices, requests for help, urgent messages). Each item shows from show_from until the day before hide_from (London time), in the homepage strip at the foot of the prayer banner, one at a time, and (if it has text or a poster) as a full post on coming-up.html. Optional per item: label = the strip tag, \"Coming up\" (default), \"Notice\", \"Help needed\" or \"Important\" (Important items show first and alone, in deep red); line = the strip's short second line, word for word (otherwise worked out from starts / ends / time: \"This Sunday · 6–8pm\", \"Starts this Monday\", \"On now\", \"Open until …\"); link = where tapping goes (absent: the full post; a URL such as tel:…, contact.html or https://… with link_label; null: nowhere). Keep the title to about 30 characters and the line to about 45 so both fit two lines on a phone. After an event, post the report to News (data/facebook-news-preview.json). Read by js/coming-up.js. Optional slide (8 December 2026): the item also shows as a slide in the homepage's lead slider, after the welcome, and leaves the strip; its fields are listed at the top of js/hero-campaigns.js.",
+  "updated": "2026-12-08",
   "items": [
     {
       "id": "monthly-gyarwee-2026-12",
@@ -22,6 +22,28 @@
       },
       "show_from": "2026-12-06",
       "hide_from": "2026-12-14"
+    },
+    {
+      "id": "gift-aid-drive-ramadan-2027",
+      "label": "Help needed",
+      "title": "Gift Aid drive before Ramadan",
+      "line": "UK taxpayers: add 25% to your gifts",
+      "link": "giftaid.html",
+      "link_label": "Sign up",
+      "slide": {
+        "kind": "giftaidtick",
+        "order": 1,
+        "delay": 10000,
+        "eyebrow": "Gift Aid",
+        "title": "UK taxpayer? Boost your donations by 25%",
+        "meta": "",
+        "text": "The extra comes from tax you’ve already paid, so there’s no extra cost to you. No extra admin: one tick covers your past donations (up to four years) and the future.",
+        "button": false,
+        "cta": { "label": "Sign up for Gift Aid", "url": "giftaid.html" },
+        "note": "Start with a £1 gift from the card you give with. It lets us capture all your donations on that card automatically."
+      },
+      "show_from": "2026-12-08",
+      "hide_from": "2027-02-09"
     },
     {
       "id": "monthly-gyarwee-2026-11",

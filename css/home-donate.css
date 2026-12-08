@@ -282,3 +282,77 @@
         transition: none;
     }
 }
+
+/* ---------- Gift Aid band with a button (6 Dec 2026) ----------
+   The title sits above the text at every width, and a button to the Gift Aid page closes the row.
+   Below 900px the button drops beneath; on phones it spans the width. */
+
+.donate-giftaid--action .donate-giftaid-copy {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.donate-giftaid--action .donate-giftaid-copy .donate-giftaid-rule {
+    display: none;
+}
+
+.donate-giftaid--action .donate-giftaid-text {
+    max-width: 52ch;
+}
+
+.donate-giftaid-button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: clamp(0.25rem, 1.6vw, 1.5rem);
+    padding: 0.95rem 1.8rem;
+    background: var(--emerald-deep);
+    border: 1px solid var(--emerald-deep);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.donate-giftaid-button:hover {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: var(--ivory);
+}
+
+.donate-giftaid-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 899.98px) {
+    .donate-giftaid--action .donate-giftaid-inner {
+        flex-wrap: wrap;
+    }
+
+    .donate-giftaid--action .donate-giftaid-copy {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .donate-giftaid-button {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .donate-giftaid-button {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .donate-giftaid-button {
+        transition: none;
+    }
+}
