@@ -848,3 +848,347 @@
         left: auto;
     }
 }
+
+/* ---------- Arrows on the picture's sides; nothing moves by itself (9 December 2026) ----------
+   Qasim: keep the slider (each campaign its own prominence), with something quiet on each side of the picture to show
+   there is more, and nothing moving by itself. The controls box lies exactly over the picture and lets touches through
+   (so a swipe still works); only the arrows and the dots take them. Phones and tablets: slim tabs against the screen's
+   edges. Laptops: round arrows inside the photograph, clear of its diagonal. The dots sit at the picture's foot. */
+
+.hero-campaigns-controls {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: calc(clamp(210px, 56vw, 380px) - var(--hero-slant-m));
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    pointer-events: none;
+}
+
+.hero-campaigns-controls .hero-campaigns-prev,
+.hero-campaigns-controls .hero-campaigns-next,
+.hero-campaigns-controls .hero-campaigns-dots {
+    position: absolute;
+    background: rgba(8, 30, 25, 0.38);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    pointer-events: auto;
+}
+
+.hero-campaigns-controls .hero-campaigns-prev,
+.hero-campaigns-controls .hero-campaigns-next {
+    top: 50%;
+    width: 26px;
+    height: 48px;
+    margin-top: -24px;
+    border: 0;
+    color: #FFFEF9;
+}
+
+.hero-campaigns-controls .hero-campaigns-prev {
+    left: 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.hero-campaigns-controls .hero-campaigns-next {
+    right: 0;
+    border-radius: 10px 0 0 10px;
+}
+
+.hero-campaigns-controls .hero-campaigns-prev:hover,
+.hero-campaigns-controls .hero-campaigns-next:hover {
+    background: rgba(8, 61, 51, 0.8);
+    color: #FFFEF9;
+}
+
+.hero-campaigns-controls .hero-campaigns-prev svg,
+.hero-campaigns-controls .hero-campaigns-next svg {
+    width: 16px;
+    height: 16px;
+}
+
+.hero-campaigns-controls .hero-campaigns-dots {
+    bottom: 8px;
+    left: 50%;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+}
+
+.hero-campaigns-controls .hero-campaigns-dots .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 254, 249, 0.5);
+}
+
+.hero-campaigns-controls .hero-campaigns-dots .swiper-pagination-bullet-active {
+    width: 7px;
+    background: #FFFEF9;
+}
+
+.hero-campaigns-controls .hero-campaigns-dots .swiper-pagination-bullet-active::after {
+    content: none;
+}
+
+/* Phones and tablets: the Gift Aid figures move in a little, clear of the tabs. */
+@media (max-width: 1023.98px) {
+    .hero-slide--giftaidtick .hero-photo-frame {
+        padding-left: max(var(--space-lg), 38px);
+        padding-right: max(var(--space-lg), 38px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns-controls {
+        bottom: 0;
+        left: calc(max(0px, (100% - var(--container-max)) / 2) + var(--space-lg) + var(--hero-col) + var(--hero-gap));
+        height: auto;
+    }
+
+    .hero-campaigns-controls .hero-campaigns-prev,
+    .hero-campaigns-controls .hero-campaigns-next {
+        width: 42px;
+        height: 42px;
+        margin-top: -21px;
+        border-radius: 50%;
+    }
+
+    .hero-campaigns-controls .hero-campaigns-prev {
+        left: calc(var(--hero-slant) / 2 + var(--hero-edge) + 16px);
+    }
+
+    .hero-campaigns-controls .hero-campaigns-next {
+        right: 18px;
+    }
+
+    .hero-campaigns-controls .hero-campaigns-dots {
+        bottom: 16px;
+        left: calc(50% + var(--hero-slant) / 2);
+    }
+}
+
+/* ---------- Labels at the foot of the picture; each visit opens on a campaign (9 December 2026) ----------
+   Qasim: people should have enough information to know what is on the other slides. So the dots become a label for
+   each slide (js/hero-campaigns.js); the current one is light. (The .hero-campaigns-dots rules above are no longer used.) */
+
+.hero-campaigns-controls .hero-campaigns-tabs {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(8, 30, 25, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.hero-campaigns-controls .hero-campaigns-tab {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #FFFEF9;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.hero-campaigns-controls .hero-campaigns-tab:hover {
+    background: rgba(255, 254, 249, 0.16);
+    color: #FFFEF9;
+}
+
+.hero-campaigns-controls .hero-campaigns-tab.is-active {
+    background: #FFFEF9;
+    color: var(--emerald-deep);
+}
+
+.hero-campaigns-controls .hero-campaigns-tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Phones: the picture's words start a little higher, clear of the labels. */
+@media (max-width: 599.98px) {
+    .hero-slide--giftaidtick .hero-photo-frame {
+        padding-top: 12px;
+    }
+
+    .hero-visual--tick .gtk {
+        gap: 6px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-campaigns-controls .hero-campaigns-tabs {
+        bottom: 16px;
+        left: calc(50% + var(--hero-slant) / 2);
+    }
+
+    .hero-campaigns-controls .hero-campaigns-tab {
+        padding: 7px 13px;
+        font-size: 0.82rem;
+    }
+}
+
+/* ---------- A facts picture (9 December 2026) ----------
+   A few big numbers with their words, on the same ivory panel as the Gift Aid tick slide; first used for the Fard
+   'Ayn course (6 subjects, 2 Saturdays a month, 12 months: the course page's own figures). */
+
+.hero-visual--facts .hero-photo-frame {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 82% 16%, rgba(196, 169, 98, 0.14), transparent 58%),
+        #F1EADB;
+}
+
+.hfx {
+    display: grid;
+    gap: 12px;
+    width: min(440px, 86%);
+}
+
+.hfx-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #6F5B26;
+}
+
+.hfx-kicker::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    flex: none;
+    background: var(--gold);
+}
+
+.hfx-title {
+    margin: 4px 0 0;
+    font: 400 1.5rem/1.1 var(--font-display);
+    color: var(--emerald-deep);
+}
+
+.hfx-facts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+.hfx-fact {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 12px 6px;
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1px rgba(8, 61, 51, 0.1);
+    text-align: center;
+}
+
+.hfx-fact b {
+    font: 400 clamp(1.6rem, 6.4vw, 2.4rem)/1 var(--font-display);
+    color: var(--emerald-deep);
+}
+
+.hfx-fact span {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: rgba(8, 61, 51, 0.78);
+}
+
+@media (min-width: 1024px) {
+    .hero-visual--facts .hfx {
+        margin-left: calc(var(--hero-slant) * 0.6); /* clear of the diagonal */
+    }
+
+    .hfx-title {
+        font-size: 1.9rem;
+    }
+
+    .hfx-fact {
+        padding: 18px 8px;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    /* The same height as the welcome photograph, so the arrows and labels sit alike on every slide. */
+    .hero-slide--facts .hero-photo {
+        height: clamp(210px, 56vw, 380px);
+    }
+
+    .hero-slide--facts .hero-photo-frame {
+        height: 100%;
+        box-sizing: border-box;
+        align-content: center;
+        padding: 18px max(var(--space-lg), 38px) calc(var(--hero-slant-m) + 12px);
+    }
+
+    .hero-visual--facts .hfx {
+        width: min(440px, 100%);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 599.98px) {
+    .hero-slide--facts .hero-photo-frame {
+        align-content: start;
+        padding-top: 12px;
+    }
+
+    .hfx {
+        gap: 6px;
+    }
+
+    .hfx-kicker {
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+    }
+
+    .hfx-title {
+        margin: 0;
+        font-size: 1.3rem;
+    }
+
+    .hfx-fact {
+        gap: 2px;
+        padding: 7px 4px;
+    }
+
+    .hfx-fact b {
+        font-size: clamp(1.3rem, 6vw, 1.8rem);
+    }
+
+    .hfx-fact span {
+        font-size: 0.7rem;
+    }
+}
