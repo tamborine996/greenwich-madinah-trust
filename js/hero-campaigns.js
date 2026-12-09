@@ -15,6 +15,7 @@
               "facts" (9 Dec 2026): a few big numbers with their words on the ivory panel, from "picture":
               { "kicker", "title", "facts": [{ "value", "label" }] } (up to four facts).
               Without it, an item with a poster makes a poster slide; an item with neither is left out.
+     poster   optional slide-only { "url", "alt", "link" }; keeps its details destination on the existing course page.
      order    lower comes first (default 50).
      tab      its label at the foot of the picture (default: its eyebrow, else the item's title). Keep it short.
      eyebrow  the small line above the title (default: the item's label, "Coming up").
@@ -93,12 +94,14 @@
                             </div>
                         </figure>`;
         }
-        const poster = item.poster || {};
+        // A slide-only poster does not create a second details post in Coming up.
+        const poster = (item.slide && item.slide.poster) || item.poster || {};
+        const image = `<img class="hero-visual-poster" src="${escape(poster.url)}" alt="${escape(poster.alt || item.title)}" decoding="async">`;
         return `
                         <figure class="hero-photo hero-visual hero-visual--poster">
                             <div class="hero-photo-frame">
                                 <img class="hero-visual-backdrop" src="${escape(poster.url)}" alt="" aria-hidden="true" decoding="async">
-                                <img class="hero-visual-poster" src="${escape(poster.url)}" alt="${escape(poster.alt || item.title)}" decoding="async">
+                                ${poster.link ? `<a class="hero-poster-link" href="${escape(poster.link)}">${image}</a>` : image}
                             </div>
                         </figure>`;
     }

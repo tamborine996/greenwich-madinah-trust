@@ -1050,6 +1050,34 @@
     }
 }
 
+/* Islamic Fundamentals: retain the whole supplied poster in the existing picture
+   treatment, with a course link and clear space for the shared slide labels. */
+.hero-slide[data-id="islamic-fundamentals-2027"] .hero-poster-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+}
+
+.hero-slide[data-id="islamic-fundamentals-2027"] .hero-poster-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: -4px;
+}
+
+.hero-slide[data-id="islamic-fundamentals-2027"] .hero-visual-poster {
+    padding-bottom: 64px;
+}
+
+@media (max-width: 1023.98px) {
+    .hero-slide[data-id="islamic-fundamentals-2027"] .hero-photo {
+        height: clamp(210px, 56vw, 380px);
+    }
+
+    .hero-slide[data-id="islamic-fundamentals-2027"] .hero-visual-poster {
+        padding-bottom: calc(var(--hero-slant-m) + 42px);
+    }
+}
+
 /* ---------- A facts picture (9 December 2026) ----------
    A few big numbers with their words, on the same ivory panel as the Gift Aid tick slide; first used for the Fard
    'Ayn course (6 subjects, 2 Saturdays a month, 12 months: the course page's own figures). */

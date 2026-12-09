@@ -45,6 +45,27 @@
       "hide_from": "2027-02-09"
     },
     {
+      "id": "islamic-fundamentals-2027",
+      "title": "Islamic Fundamentals",
+      "link": "/course",
+      "slide": {
+        "kind": "poster",
+        "order": 2,
+        "tab": "Islamic Fundamentals",
+        "eyebrow": "Enrolment open",
+        "title": "Islamic Fundamentals",
+        "meta": "Starts 9 January 2027 · Every fortnight",
+        "text": "Essential Islamic knowledge at Ghousia Masjid. £20 per month; enrolment necessary.",
+        "button": { "label": "View course and enrol", "url": "/course" },
+        "poster": {
+          "url": "images/course/islamic-fundamentals-2027.jpg",
+          "alt": "Islamic Fundamentals: learn, understand, practise. Taught by Mawlana Muhammad Irfan Naqshbandi and Mawlana Haroon Raza. Starts 9 January 2027, every fortnight. Enrolment necessary; £20 per month. Ghousia Masjid, 56 Camrose Street, London SE2 0JA. View course details and enrol.",
+          "link": "/course"
+        }
+      },
+      "show_from": "2026-12-09"
+    },
+    {
       "id": "monthly-gyarwee-2026-11",
       "label": "Coming up",
       "kind": "Event",
