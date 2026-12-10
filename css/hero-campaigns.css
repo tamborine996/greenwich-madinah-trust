@@ -1220,3 +1220,362 @@
         font-size: 0.7rem;
     }
 }
+
+/* ---------- A slide with "See the poster" (10 December 2026) ----------
+   On phones, where the hero's buttons share a row (hero-two-column.css, 480px and under), its two buttons stack,
+   full width, so neither label wraps. js/hero-campaigns.js adds the class. The poster opener is a <button>, so it
+   takes the line height of the link beside it, and the two are the same height. */
+.hero-two-column.hero-campaigns .hero-see-poster {
+    line-height: inherit;
+}
+
+@media (max-width: 480px) {
+    .hero-two-column.hero-campaigns .welcome-buttons--stack {
+        flex-direction: column;
+    }
+
+    .hero-two-column.hero-campaigns .welcome-buttons--stack .btn {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* ---------- The course panel (10 December 2026) ----------
+   The course poster's own look, made for the screen (js/hero-campaigns.js, kind "course"): a deep green ground with
+   a gold arch, the GMT medallion at its head, the gold-and-white title in Oswald (a condensed face like the
+   poster's), the subject tabs either side and sprigs of jasmine at the corners. Phones show the arch and title; the
+   tabs and the teachers appear where there is room. */
+
+.hero-visual--course .hero-photo-frame {
+    display: block;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 46% 52% at 50% 38%, rgba(255, 230, 150, 0.16), transparent 72%),
+        radial-gradient(ellipse 120% 105% at 50% 18%, #14794B 0%, #0B5135 50%, #052A1D 100%);
+}
+
+.hcv {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+}
+
+.hcv-sprig {
+    position: absolute;
+    top: -6px;
+    width: 150px;
+    height: auto;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.hcv-sprig--l {
+    left: -10px;
+}
+
+.hcv-sprig--r {
+    right: -10px;
+    transform: scaleX(-1);
+}
+
+.hcv-arch {
+    position: relative;
+    grid-column: 2;
+    align-self: end;
+    box-sizing: border-box;
+    width: 300px;
+    height: calc(100% - 22px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    text-align: center;
+}
+
+.hcv-arch-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.hcv-arch-line path {
+    fill: rgba(3, 30, 20, 0.22);
+    stroke: #D9B25A;
+    stroke-width: 2.4;
+    vector-effect: non-scaling-stroke;
+}
+
+.hcv-arch-line .hcv-arch-inner {
+    fill: none;
+    stroke-opacity: 0.5;
+    stroke-width: 1;
+}
+
+.hcv-medal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    margin-top: -20px; /* on the tip of the arch, like a keystone, as on the poster */
+    border-radius: 50%;
+    background: #FFFDF6;
+    box-shadow: 0 0 0 2px #D9B25A, 0 0 0 6px rgba(217, 178, 90, 0.22), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hcv-medal img {
+    width: 78%;
+    height: auto;
+}
+
+.hcv-title {
+    position: relative;
+    margin: 6px 0 0;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    line-height: 0.95;
+}
+
+.hcv-title-1 {
+    display: block;
+    font-size: 66px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, #FFF4C8 0%, #F3D37C 45%, #C9952F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 rgba(3, 26, 18, 0.6));
+}
+
+.hcv-title-2 {
+    display: block;
+    margin-top: 2px;
+    font-size: 39px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    color: #FFFDF6;
+    filter: drop-shadow(0 3px 0 rgba(3, 26, 18, 0.6));
+}
+
+.hcv-tagline {
+    position: relative;
+    margin: 4px 0 0;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #F3D37C;
+}
+
+.hcv-teachers {
+    position: relative;
+    max-width: 230px;
+    margin: 6px 0 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: rgba(255, 253, 246, 0.88);
+}
+
+.hcv-rehal {
+    position: relative;
+    flex: none;
+    width: 112px;
+    height: auto;
+    margin-top: 12px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.hcv-tabs {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hcv-tabs--l {
+    grid-column: 1;
+    justify-self: end;
+    margin-right: 14px;
+}
+
+.hcv-tabs--r {
+    grid-column: 3;
+    justify-self: start;
+    margin-left: 14px;
+}
+
+.hcv-tabs li {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    min-height: 36px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3EAD1 100%);
+    box-shadow: 0 0 0 2px #D9B25A, 0 4px 10px rgba(0, 0, 0, 0.3);
+    color: #0B5135;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Laptops: the panel sits clear of the picture's diagonal; the tabs show where the picture is wide enough. */
+@media (min-width: 1024px) {
+    .hero-visual--course .hcv {
+        padding-left: calc(var(--hero-slant) * 0.6);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .hcv-tabs {
+        display: none;
+    }
+}
+
+/* Phones and tablets: every picture the welcome photograph's height. */
+@media (max-width: 1023.98px) {
+    .hero-slide--course .hero-photo {
+        height: clamp(210px, 56vw, 380px);
+    }
+
+    .hero-slide--course .hero-photo-frame {
+        height: 100%;
+        padding: 0;
+    }
+
+    .hcv-arch {
+        width: min(300px, 40vw);
+        height: calc(100% - 14px);
+    }
+
+    .hcv-medal {
+        margin-top: -10px;
+    }
+
+    .hcv-teachers {
+        display: none;
+    }
+}
+
+/* Phones: the arch and title only, sized to the strip. */
+@media (max-width: 699.98px) {
+    .hcv-tabs,
+    .hcv-teachers,
+    .hcv-rehal {
+        display: none;
+    }
+
+    .hcv-arch {
+        width: min(240px, 66vw);
+        height: calc(100% - 4px);
+        gap: 4px;
+        padding: 8px 12px 0;
+    }
+
+    .hcv-sprig {
+        width: 96px;
+        top: -6px;
+    }
+
+    .hcv-medal {
+        width: 28px;
+        height: 28px;
+        margin-top: 0;
+        box-shadow: 0 0 0 1.5px #D9B25A, 0 0 0 4px rgba(217, 178, 90, 0.22), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hcv-title {
+        margin-top: 4px;
+    }
+
+    .hcv-title-1 {
+        font-size: clamp(34px, 9.6vw, 42px);
+        filter: drop-shadow(0 2px 0 rgba(3, 26, 18, 0.6));
+    }
+
+    .hcv-title-2 {
+        font-size: clamp(20px, 5.8vw, 25px);
+        filter: drop-shadow(0 2px 0 rgba(3, 26, 18, 0.6));
+    }
+
+    .hcv-tagline {
+        margin-top: 2px;
+        font-size: 9.5px;
+        letter-spacing: 0.2em;
+    }
+}
+
+/* ---------- The course panel's subjects on phones (10 December 2026) ----------
+   Qasim wanted the subjects on phones too. Under the title, inside the arch: two rows of small tabs, grouped as on
+   the poster. Shown only where the tabs either side are not (phones), so the subjects are read out once. */
+.hcv-chips {
+    display: none;
+}
+
+@media (max-width: 699.98px) {
+    .hcv-tagline {
+        display: none;
+    }
+
+    .hcv-chips {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        margin: 4px 0 0;
+    }
+
+    .hcv-chip-row {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .hcv-chip {
+        padding: 1.5px 7px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F3EAD1 100%);
+        box-shadow: 0 0 0 1.5px #D9B25A, 0 2px 5px rgba(0, 0, 0, 0.3);
+        color: #0B5135;
+        font-family: 'Oswald', 'Arial Narrow', sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* Room for the two rows: a smaller medallion and title. */
+    .hcv-medal {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hcv-title-1 {
+        font-size: clamp(31px, 9vw, 40px);
+    }
+
+    .hcv-title-2 {
+        font-size: clamp(18.5px, 5.4vw, 24px);
+    }
+}
